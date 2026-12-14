@@ -1,0 +1,20 @@
+[package]
+name = "rumm"
+version = "0.1.0"
+edition = "2021"
+description = "Rust-based Unimaginably-fast Multilib Manager"
+
+[features]
+default = ["alpm-backend"]
+alpm-backend = ["dep:alpm", "dep:alpm-utils", "dep:pacmanconf"]
+
+[dependencies]
+alpm = { version = "5", optional = true }
+alpm-utils = { version = "5", optional = true }
+pacmanconf = { version = "3", optional = true }
+
+[profile.release]
+lto = true
+codegen-units = 1
+opt-level = 3
+strip = true
